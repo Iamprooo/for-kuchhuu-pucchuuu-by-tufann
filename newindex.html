@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+}
+
+/* LOVE + GYM WATERMARK */
+body::before{
+  content:"❤️ 💪 ❤️ 💪 ❤️ 💪";
+  position:fixed;
+  inset:0;
+  font-size:40px;
+  opacity:0.08;
+  text-align:center;
+  transform:rotate(-15deg);
+  pointer-events:none;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.96);
+  width:100%;
+  max-width:420px;
+  padding:24px;
+  border-radius:20px;
+  box-shadow:0 25px 50px rgba(255,105,180,0.35);
+  text-align:center;
+  animation:pop 0.4s ease;
+}
+
+.hidden{display:none;}
+
+@keyframes pop{
+  from{transform:scale(0.9);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+p{
+  font-size:15px;
+  line-height:1.65;
+  color:#333;
+  white-space:pre-line;
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:18px;
+}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.yes{
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+  box-shadow:0 8px 20px rgba(255,77,109,0.45);
+}
+
+.no{
+  background:#ddd;
+  color:#555;
+  position:relative;
+}
+
+/* HEART */
+.heart{
+  font-size:30px;
+  animation:beat 1s infinite;
+  margin-top:10px;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.25);}
+}
+
+/* RING */
+#ring{
+  font-size:60px;
+  margin:18px auto;
+  animation:shine 2s infinite;
+}
+
+@keyframes shine{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:14px;
+  top:-20px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="card" id="s1">
+  <p>Hiii babyyy 💗</p>
+  <div class="buttons">
+    <button class="yes" onclick="go(2)">hi</button>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="card hidden" id="s2">
+  <p>Me apne kuchupucu se kuch kehna chahti hu</p>
+  <div class="buttons">
+    <button class="yes" onclick="go(3); effect()">boloo madam ji</button>
+  </div>
+</div>
+
+<!-- SLIDE 3 (MAIN MESSAGE) -->
+<div class="card hidden" id="s3">
+  <p>
+Baby apse bhut pyaar krti hu
+sach m pure dil se krti hu
+apko khone se bhi bhut darti hu
+bs is wajhse har choti baat pe
+overreact kr deti hu
+
+mujhe sachi pata hai
+mai bhut baccho ke trh behave krti hu
+aur ek tum hi ho
+jo bina kisi complain ke
+mujhe handle krte ho 💪❤️
+
+lga aap please mujhse
+gussa mat hua kro
+mai apko bolti nhi
+par sachi mujhe bhut bura lgta hai
+
+aap mere liye itna krte ho
+par mai end mein
+har baar apko hurt kr deti hu
+jaanu pls mujhe maaf kr dia kro
+
+aur haan
+dusron ke baaton pe
+dhyan mat dia kro
+kyuki koi bhi
+apki biwi se zyada
+thode bol paega hehe 😌
+
+baby aise hi humesha
+muskurate rehna
+aur khush rehna
+kyuki apki khushi mein hi
+meri khushi hai
+
+aap meri jaan ho
+aap meri life ho
+apke bina mai kuch bhi nahi hu
+
+sachiii…
+muahhh jaanu 💋
+i love you ❤️
+  </p>
+
+  <div class="heart">❤️</div>
+  <div class="buttons">
+    <button class="yes" onclick="go(4)">Next</button>
+  </div>
+</div>
+
+<!-- SLIDE 4 (PROPOSAL) -->
+<div class="card hidden" id="s4">
+  <div id="ring">💍</div>
+  <p>Will you marry me?</p>
+  <div class="buttons">
+    <button class="yes" onclick="yes()">Yes</button>
+    <button class="no" id="no">No</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="s5">
+  <p>YAYYYY 💗💪</p>
+  <p><b>Strong in love. Strong in life. Forever.</b></p>
+  <div class="heart">💃🕺</div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+  document.getElementById('s'+n).classList.remove('hidden');
+}
+
+/* vibration + subtle shake */
+function effect(){
+  if(navigator.vibrate) navigator.vibrate([120,80,120]);
+}
+
+/* no button escape */
+const no=document.getElementById('no');
+no.addEventListener('mouseover',move);
+no.addEventListener('touchstart',move);
+function move(e){
+  e.preventDefault();
+  no.style.transform=`translate(${Math.random()*120-60}px,${Math.random()*80-40}px)`;
+}
+
+/* yes celebration */
+function yes(){
+  go(5);
+  if(navigator.vibrate) navigator.vibrate([200,100,200,100,300]);
+
+  for(let i=0;i<180;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},80%,65%)`;
+    c.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
